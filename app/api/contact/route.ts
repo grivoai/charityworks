@@ -279,6 +279,14 @@ export async function POST(request: Request) {
   const context = {
     source,
     sourcePath: sanitizeSourcePath(payload.sourcePath),
+    // The page the visitor was on when they enquired. A lot or category
+    // "Request" button sends them to /contact?from=<that page>, so the page
+    // that linked here wins; otherwise it is the page the form sits on (home,
+    // /contact, a custom page). Root-relative only, like `sourcePath`: it is
+    // written to the leads sheet and Ira's "New lead" email as "Form page".
+    formPage:
+      sanitizeSourcePath(payload.sourcePath) ||
+      sanitizeSourcePath(payload.formPage),
     interestType,
     interestId: interest?.id ?? "",
     interestLabel: interest?.label ?? "",
