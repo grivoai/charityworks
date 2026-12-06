@@ -118,6 +118,10 @@ export function ContactForm({
         body: JSON.stringify({
           ...payload,
           renderedAt: renderedAt.current,
+          /* The page the form was sent from (home, /contact, a custom
+             page). The server prefers `sourcePath` — the page that linked
+             here via `?from=` — when there is one. */
+          formPage: window.location.pathname,
           ...(captchaToken ? { captchaToken } : {}),
         }),
       });
